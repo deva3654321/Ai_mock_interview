@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Interview Portal | Room</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <h1>AI Technical Interview Console</h1>
+    
+    <div class="card active-card">
+        <h2>Current Question Matrix</h2>
+        <p id="question" class="highlight-text">Session uninitialized. Click the configuration node element below to clear stack buffers.</p>
+    </div>
+
+    <div class="card">
+        <h2>Your Response Input Layer</h2>
+        <textarea id="answer" placeholder="Your speech-to-text response details stream here live after starting mic records..."></textarea>
+        
+        <div class="buttons">
+            <button id="mic-btn" onclick="toggleRecording()">🎤 Start Recording</button>
+            <button id="submit-btn" onclick="submitAnswer()">Submit Response</button>
+        </div>
+    </div>
+
+    <div class="card feedback-card">
+        <h2>Evaluation Telemetry Engine</h2>
+        <p id="result">Awaiting initialization sequence...</p>
+    </div>
+    
+    <div style="text-align: center; margin-top: 25px;">
+         <button onclick="startInterview()" class="btn setup-btn">⚡ Initialize Session Node</button>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
